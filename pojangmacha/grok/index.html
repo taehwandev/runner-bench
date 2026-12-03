@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pojangmacha</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/scene.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="view" aria-label="Rainy night alley and a glowing pojangmacha"></canvas>
+    <div id="overlay">
+      <p id="status" role="status">Loading the street.</p>
+      <button id="play" type="button" hidden>Start</button>
+    </div>
+  </main>
+  <script>
+    window.addEventListener("error", () => {
+      const status = document.getElementById("status");
+      if (status && status.textContent.indexOf("failed") === -1) {
+        status.textContent = "The viewer failed to start.";
+      }
+    });
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

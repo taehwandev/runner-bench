@@ -1,0 +1,30 @@
+Build a short cinematic 3D scene in the current empty folder: a small Korean
+street food tent (pojangmacha) at the end of a narrow alley on a rainy night,
+in a 30-second shot sequence.
+
+Tools
+- Blender 5.3 is installed (`blender` on PATH). Model the scene's objects in
+  Blender by writing Python scripts and running them headless
+  (`blender --background --python <script>`), and export them as .glb files.
+  Keep the scripts in the folder so the assets can be rebuilt.
+- Show the result in the browser with Three.js (a pinned CDN version) loading
+  your .glb files. No other external assets: everything is made by your code
+  or your Blender scripts.
+
+Deliverable
+- Runs by serving the folder statically and opening index.html (no build step
+  in the browser; the exported .glb files are committed in the folder).
+- Exactly 30 seconds, plays once from a Start button, then shows Replay.
+- Portrait 9:16 framing (target 1080x1920); letterbox on other aspect ratios.
+- The tent: an orange tarp glowing from inside, plastic stools, a counter with
+  steaming pots, a hanging bulb. Rain falls, puddles on the alley floor reflect
+  the tent light, steam rises.
+- At least three camera shots with deliberate cuts or moves (for example a slow
+  approach down the alley, a close look at the counter and steam, a final
+  pull-back with the rain).
+- Deterministic: seeded randomness, no frame-rate dependent motion.
+- Expose window.__scene = { shot, time, playing, seek(t) } where seek(t) jumps
+  to t seconds and renders that frame.
+
+Spend your time on visual quality and pacing. Stop when the scene is finished
+and polished. Shut down any servers or browsers you start before you finish.

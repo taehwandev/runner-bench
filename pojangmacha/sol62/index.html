@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c10">
+  <title>Last Light — 마지막 불빛</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="film" aria-label="Last Light, a 30-second film">
+    <canvas class="picture" aria-label="A Korean street-food tent in a rainy alley"></canvas>
+    <div class="grade" aria-hidden="true"></div>
+    <section class="card" data-mode="loading">
+      <div class="edition"><span lang="ko">서울 · 심야</span><span>SEOUL AFTER DARK</span></div>
+      <div class="title">
+        <p lang="ko">마지막 불빛</p>
+        <h1>Last Light</h1>
+        <p class="subtitle">A pojangmacha in the rain</p>
+      </div>
+      <div class="controls">
+        <button type="button" disabled>Start</button>
+        <span class="duration">00:30</span>
+      </div>
+      <p class="status" role="status">Preparing the film…</p>
+    </section>
+    <div class="progress" aria-hidden="true"></div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

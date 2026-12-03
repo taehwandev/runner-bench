@@ -77,6 +77,21 @@ Every build folder:
 - `spaceship-structure-rerun2-20261103T114404`: `stage1-haiku-on-structure`
 - `spaceship-structure-rerun3-20261103T123038`: `stage1-haiku-on-structure`
 
+## pojangmacha/
+
+A 30-second rainy-night street-food tent (pojangmacha) at the end of an alley, from 2026-12-03. Four models of the same tier got the same prompt (`pojangmacha/PROMPT.txt`), one run each, from an empty folder, with Moru Core on and reasoning effort medium. This time the models also used Blender 5.3: each wrote Blender Python scripts, ran them headless to model the tent, stools and pots, exported `.glb` files, and loaded them in a Three.js scene. The scripts are kept next to the builds so the models can be rebuilt. Only tool state (`.moru`, a local `.git`, `__pycache__`) and run logs were left out.
+
+The limit was 45 minutes; at about 44 minutes Opus and Grok were still working, so the limit was lifted and both ran to the end.
+
+| Folder | Model | Time | Blender script lines | `.glb` files |
+|---|---|---|---|---|
+| `sol62` | GPT-6.2 Sol | 12m46s | 444 | 2 |
+| `neon` | Gemini 4 Neon | 13m55s | 1,225 | 3 |
+| `opus` | Claude Opus 5.5 | 48m57s | 1,044 | 2 |
+| `grok` | Grok 4.7 | 50m44s | 757 | 1 |
+
+Rebuild a model's assets with Blender from its folder (see each build's README or `blender/`, `scripts/`, `tools/` folder). One run per model, so treat these as a reference, not a ranking.
+
 ## island/ and train/
 
 Two short cinematic tests from 2026-11-18 and 2026-11-19. Seven models got the same prompt (`island/PROMPT.txt`, `train/PROMPT.txt`), one run each, from an empty folder, with Moru Core on. The folders are the models' output, kept byte-for-byte; only tool state (`.moru`) and run logs were left out. Every build exposes `window.__scene.seek(t)`, so the same moment can be rendered in all of them.

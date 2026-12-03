@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>포장마차 · Rainy Night</title>
+  <link rel="icon" href="data:," />
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; color: #f3e9de; }
+    #stage { position: absolute; overflow: hidden; background: #05070b; }
+    #view { display: block; width: 100%; height: 100%; }
+    #overlay {
+      position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+      padding: 0 calc(var(--u) * 6) calc(var(--u) * 6);
+      background: linear-gradient(to top, rgba(4, 6, 10, 0.94) 0%, rgba(4, 6, 10, 0.6) 26%, rgba(4, 6, 10, 0) 48%);
+      box-sizing: border-box;
+    }
+    #overlay[hidden] { display: none; }
+    #overlay[data-mode="ended"] { background: rgba(0, 0, 0, 0.6); align-items: center; padding-bottom: 0; }
+    .card { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1.6); text-align: center; }
+    #kicker { margin: 0; font-size: calc(var(--u) * 1.6); letter-spacing: 0.24em; text-transform: uppercase; color: #f0a46a; }
+    h1 { margin: 0; font-size: calc(var(--u) * 5.6); font-weight: 800; letter-spacing: 0.12em; color: #ffd9b0;
+         text-shadow: 0 0 calc(var(--u) * 3) rgba(255, 120, 40, 0.55); }
+    #overlay[data-mode="ended"] h1 { font-size: calc(var(--u) * 4.5); }
+    .sub { margin: 0; font-size: calc(var(--u) * 1.7); color: #c9c2bb; }
+    #play {
+      margin-top: calc(var(--u) * 1.5); min-width: calc(var(--u) * 18); min-height: 44px;
+      padding: calc(var(--u) * 1.4) calc(var(--u) * 4);
+      font: inherit; font-size: calc(var(--u) * 2.1); font-weight: 700; letter-spacing: 0.08em;
+      color: #1b0c04; background: linear-gradient(#ffb469, #f0731e); border: 0; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 0 calc(var(--u) * 3) rgba(255, 110, 30, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    #play:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 calc(var(--u) * 4) rgba(255, 130, 50, 0.7); }
+    #play:focus-visible { outline: 3px solid #fff3e4; outline-offset: 4px; }
+    #play:disabled { opacity: 0.45; cursor: progress; }
+    #status { margin: 0; min-height: 1.2em; font-size: calc(var(--u) * 1.5); color: #b8b0a8; }
+    #overlay[data-mode="error"] #status { color: #ff9b8a; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="view" aria-label="Animated scene: a street food tent at the end of a rainy alley"></canvas>
+    <div id="overlay" data-mode="loading">
+      <div class="card">
+        <p id="kicker">비 오는 밤 · 30 seconds</p>
+        <h1>포장마차</h1>
+        <p class="sub">A street food tent at the end of the alley</p>
+        <button id="play" type="button" disabled>Start</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

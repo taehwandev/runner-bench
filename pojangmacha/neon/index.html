@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Pojangmacha — Rainy Night</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      color: #f5ece1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Exact 9:16 portrait letterbox stage (target 1080x1920) */
+    #stage {
+      position: relative;
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      background: #05070d;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+    }
+
+    #stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Subtle cinematic vignette */
+    #vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 82% 76% at 50% 48%,
+        rgba(0, 0, 0, 0) 52%,
+        rgba(3, 5, 10, 0.52) 100%
+      );
+      z-index: 2;
+    }
+
+    /* Start / Replay Overlay */
+    #overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 28px 11%;
+      background: linear-gradient(
+        to top,
+        rgba(4, 6, 12, 0.82) 0%,
+        rgba(4, 6, 12, 0.25) 38%,
+        rgba(4, 6, 12, 0.08) 100%
+      );
+      transition: opacity 0.45s ease;
+    }
+
+    #overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .title-group {
+      text-align: center;
+      margin-bottom: 24px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+    }
+
+    .title-kr {
+      font-size: clamp(22px, 4.6vh, 42px);
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      padding-left: 0.28em;
+      color: #ffcf96;
+      margin-bottom: 6px;
+    }
+
+    .title-sub {
+      font-size: clamp(11px, 1.5vh, 14px);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(245, 232, 214, 0.78);
+    }
+
+    #action-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 168, 88, 0.65);
+      background: rgba(18, 12, 10, 0.72);
+      color: #fff3e4;
+      font-size: clamp(13px, 1.8vh, 17px);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 14px 40px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 28px rgba(255, 102, 24, 0.24);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    #action-btn:hover:not(:disabled) {
+      background: rgba(232, 88, 22, 0.85);
+      border-color: #ffbe7a;
+      transform: translateY(-1px);
+    }
+
+    #action-btn:focus-visible {
+      outline: 2px solid #ffbe7a;
+      outline-offset: 3px;
+    }
+
+    #action-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    #loading-note {
+      margin-top: 14px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: rgba(245, 232, 214, 0.6);
+      min-height: 16px;
+    }
+
+    /* Minimal progress hairline at bottom while playing */
+    #progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(255, 122, 38, 0.45), rgba(255, 198, 120, 0.9));
+      z-index: 6;
+      pointer-events: none;
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <div id="vignette"></div>
+    <div id="progress-bar"></div>
+    <div id="overlay">
+      <div class="title-group">
+        <div class="title-kr">포장마차</div>
+        <div class="title-sub">Rainy Night · 0:30</div>
+      </div>
+      <button id="action-btn" type="button" disabled>Loading…</button>
+      <div id="loading-note">Loading 3D assets…</div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
